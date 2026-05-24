@@ -45,19 +45,7 @@ Unlike online file converters, **ConvertAll Desktop does all conversions locally
 * **Icons**: Lucide React
 * **Packaging**: `electron-builder`
 
----
 
-## 📷 Screenshots
-*(Placeholders - Add screenshots here)*
-
-#### Convert Tab & Queue Workspace
-`![ConvertTab Placeholder](assets/screenshots/convert_tab.png)`
-
-#### Settings Tab
-`![SettingsTab Placeholder](assets/screenshots/settings_tab.png)`
-
-#### History Tab
-`![HistoryTab Placeholder](assets/screenshots/history_tab.png)`
 
 ---
 
