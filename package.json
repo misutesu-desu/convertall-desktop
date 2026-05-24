@@ -5,8 +5,10 @@
   "main": "dist/main/main.js",
   "scripts": {
     "dev": "node scripts/dev.js",
-    "build": "tsc && vite build --config vite.config.mts && vite build --config vite.main.config.mts",
-    "package": "npm run build && electron-builder --win",
+    "build:renderer": "vite build --config vite.config.mts",
+    "build:main": "vite build --config vite.main.config.mts",
+    "build": "tsc && npm run build:renderer && npm run build:main",
+    "package": "npm run build && electron-builder --win --x64",
     "rebuild": "electron-rebuild -f -w sharp"
   },
   "dependencies": {
@@ -35,18 +37,26 @@
     "vite": "^5.2.11"
   },
   "build": {
-    "appId": "com.convertall.desktop",
+    "appId": "com.misutesu.convertall.desktop",
     "productName": "ConvertAll Desktop",
     "directories": {
-      "output": "dist-package"
+      "output": "release"
     },
     "files": [
-      "dist/**/*"
+      "dist/**/*",
+      "package.json"
     ],
     "win": {
       "target": [
+        "nsis",
         "portable"
       ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "runAfterFinish": true
     },
     "extraResources": [
       {

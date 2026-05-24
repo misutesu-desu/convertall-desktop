@@ -78,14 +78,16 @@ npm run rebuild
 
 ## 📦 Packaging and Building the .exe
 
-To package the application into a portable, single-file `.exe` installer for Windows:
+To package the application into production-ready executables for Windows:
 ```bash
 npm run package
 ```
 This script will:
-1. Compile the TypeScript and Vite assets to `dist/`.
+1. Compile type checks, compile the frontend React code, and transpile the main/preload scripts.
 2. Bundle the static FFmpeg binary into the app's `extraResources` path.
-3. Package the app using `electron-builder` to output a standalone executable in `dist-package/ConvertAll Desktop 1.0.0.exe`.
+3. Package the app using `electron-builder` to generate two Windows distribution targets in the `release/` folder:
+   - **`ConvertAll Desktop 1.0.0.exe`**: Portable standalone executable.
+   - **`ConvertAll Desktop Setup 1.0.0.exe`**: Interactive NSIS installer with shortcut and installation directory preferences.
 
 ---
 
